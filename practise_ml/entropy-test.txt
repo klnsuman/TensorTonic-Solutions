@@ -1,0 +1,42 @@
+
+import numpy as np
+
+def entropy(y):
+    _,counts = np.unique(y,return_counts=True)
+    p = counts/counts.sum()
+    p = p[p>0]
+    return -p*np.sum(log2(p))
+
+def find_best_split(X,y):
+ 
+    best_entropy = np.float(np.inf)
+    best_feat_idx = 0
+
+
+    for feat in range(X.shape[1]):
+        unique_values = np.unique(X[:,feat])
+        for threshold in unique_values:
+            left = X[:,feat_index] <= threshold
+            right = ~left
+
+            if not np.any(left) or not np.any(right):
+                continue
+            
+
+            y_left  = y[left]
+            y_right  = y[right]
+
+            ent_left = entropy(y_left)
+            ent_right = entropy(y_right)
+
+            w_ent_left = (len(y_left)/len(y)) * ent_left
+            w_ent_right = (len(y_right)/len(y)) * ent_right
+            w_ent = w_ent_left+w_ent_right
+
+            if w_ent<best_entropy:
+                best_entropy = w_ent
+                best_feat_idx = feat                
+
+
+    return best_feat_idx,best_entropy
+                

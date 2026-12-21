@@ -1,0 +1,71 @@
+
+examples = [
+    {'Outlook': 'Sunny', 'Wind': 'Weak', 'PlayTennis': 'No'},
+    {'Outlook': 'Overcast', 'Wind': 'Strong', 'PlayTennis': 'Yes'},
+    {'Outlook': 'Rain', 'Wind': 'Weak', 'PlayTennis': 'Yes'},
+    {'Outlook': 'Sunny', 'Wind': 'Strong', 'PlayTennis': 'No'},
+    {'Outlook': 'Overcast', 'Wind': 'Weak', 'PlayTennis': 'Yes'},
+    {'Outlook': 'Rain', 'Wind': 'Strong', 'PlayTennis': 'No'},
+    {'Outlook': 'Rain', 'Wind': 'Weak', 'PlayTennis': 'Yes'}
+]
+
+attributes = ['Outlook', 'Wind'],
+target_attr = 'PlayTennis'
+
+def calculate_entropy(labels: list) -> float:
+    """Calculate the entropy of a list of labels."""
+    # Your code here
+
+    labels_arr = np.array(labels)
+    _, cnts = np.unique(labels_arr,return_counts=True)
+    p = cnts/cnts.sum()
+    p = p[p>0]
+    return -p*np.sum(log2(p))
+
+
+def calculate_information_gain(examples: list[dict], attr: str, target_attr: str) -> float:
+    
+    labels = [examples[target_attr] for target_attr in examples]
+    # Start with Parent
+    parent = calculate_entropy(labels)
+
+    groups = {}
+    for value in examples[attr]:
+        if len(groups[value]) == 0
+            groups[value] = []
+        groups[value].append(examples)
+
+    best_gain = None
+    best_atr = None
+    
+    for val in group[values]:
+        entropy = len(group(val)/len(labels)) * calculate_entropy(groups[value][])
+        
+
+
+    return infogain
+
+def learn_decision_tree(examples: list[dict], attributes: list[str], target_attr: str) -> dict:
+    print("Atts->",attributes)
+    print("target_attr->",target_attr)
+
+    best_gain = None
+    best_atr = None
+    
+    labels = [examples[target_attr] for target_attr in eamples]
+    if len(labels) == 1:
+        return labels[0]
+    
+    for attr in attributes:
+        gain = calculate_information_gain(examples,attr,target_attr)    
+         
+    info_gain = calculate_information_gain(examples,attr,target_attr)
+    if info_gain > best_gain:
+        best_gain = info_gain
+        best_atr = attr
+    print(best_gain,best_atr)
+
+# ------------------------------------------------------
+# Questions
+# Should we check for big info gain or less info gain
+# ------------------------------------------------------
